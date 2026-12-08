@@ -1,103 +1,226 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-GB">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dinner at Dee Dee's</title>
-<link rel="icon" href="images/logo.webp">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;1,400&amp;family=Source+Serif+4:opsz,wght@8..60,300;8..60,400&amp;family=Pinyon+Script&amp;display=swap" rel="stylesheet">
+<meta name="description" content="Dinner at Dee Dee's: get togethers, laughter and good food. For friends. By friends.">
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;1,400&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;1,8..60,300&amp;display=swap" rel="stylesheet">
 <style>
+:root{--cream:#f5f1ea;--brown:#2d2421;--night:#201c1b;--ink:#2a2522;--muted:#5e5249;--accent:#7a5c48;--sand:#d9c3ad;--rule:#d8cdbf;--ease:cubic-bezier(.2,.8,.2,1)}
 body{margin:0}
-a{color:#f5f1ea}a:hover{color:#ffffff}
+img,video{max-width:100%}
+.pg{font-family:'Lora',Georgia,serif;color:var(--ink);background:var(--cream)}
+.pg a{color:inherit}
+.pg a:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+.dark a:focus-visible,.pg .on-dark:focus-visible{outline-color:var(--sand)}
+.serif{font-family:'Source Serif 4',Georgia,serif}
+.kicker{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent)}
+.site-h{background:var(--brown);color:var(--cream);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;padding:8px 64px}
+.site-h nav{display:flex;flex-wrap:wrap;gap:0 28px;font-size:14px}
+.site-h nav a{text-decoration:none;padding:13px 0;display:inline-block}
+.site-h nav a:hover{text-decoration:underline;text-underline-offset:6px}
+/* hero */
+.hero{position:relative;min-height:520px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;gap:40px;overflow:hidden;background:var(--night);color:var(--cream);padding:64px 0}
+.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero .shade{position:absolute;inset:0;background:rgba(20,16,14,.45)}
+.hero .track{position:relative;display:flex;gap:72px;white-space:nowrap;width:max-content;padding-left:72px;font-family:'Source Serif 4',Georgia,serif;font-weight:300;font-size:64px;color:var(--cream);animation:dd-marquee 28s linear infinite}
+.ctas{position:relative;display:flex;flex-wrap:wrap;justify-content:center;gap:12px;padding:0 24px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.btn{display:inline-flex;align-items:center;gap:12px;min-height:48px;padding:0 26px;text-decoration:none;font-size:14px;letter-spacing:.06em;border:1px solid currentColor;transition:background-color 150ms var(--ease),color 150ms var(--ease),transform 80ms var(--ease)}
+.btn svg{width:16px;height:16px;flex:none;transition:transform 150ms var(--ease)}
+.btn:hover svg{transform:translateX(3px)}
+.btn:active{transform:scale(.97)}
+.btn.solid-light{background:var(--cream);color:var(--ink);border-color:var(--cream)}
+.btn.solid-light:hover{background:#fff}
+.btn.ghost-light{color:var(--cream)}
+.btn.ghost-light:hover{background:rgba(245,241,234,.12)}
+.btn.ghost-dark{color:var(--ink)}
+.pg a.btn.ghost-dark:hover{background:var(--brown);color:var(--cream)}
 @keyframes dd-marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-.dd-track{animation:dd-marquee 28s linear infinite}
+/* intro */
+.intro{max-width:1280px;margin:0 auto;padding:136px 64px;display:grid;grid-template-columns:5fr 6fr;gap:96px;align-items:center}
+.intro .photo{position:relative}
+.intro .photo img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
+.intro .photo::after{content:"";position:absolute;inset:24px -24px -24px 24px;border:1px solid var(--accent);z-index:-1}
+.intro .photo{z-index:0}
+.intro h2{margin:20px 0 28px;font-family:'Source Serif 4',Georgia,serif;font-weight:300;font-size:52px;line-height:1.12}
+.intro p{margin:0 0 36px;font-size:18px;line-height:1.8;max-width:540px}
+/* section head */
+.sec-h{max-width:1280px;margin:0 auto;padding:0 64px 40px;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 32px}
+.sec-h h2{margin:12px 0 0;font-family:'Source Serif 4',Georgia,serif;font-weight:300;font-size:64px;line-height:1}
+.more{display:inline-flex;align-items:center;gap:10px;min-height:44px;font-size:14px;letter-spacing:.06em;text-decoration:underline;text-underline-offset:6px;text-decoration-color:var(--rule);transition:text-decoration-color 150ms var(--ease)}
+.more:hover{text-decoration-color:currentColor}
+.more svg{width:16px;height:16px;transition:transform 150ms var(--ease)}
+.more:hover svg{transform:translateX(3px)}
+/* events */
+.events{padding:0 0 136px}
+.ev-grid{max-width:1280px;margin:0 auto;padding:0 64px;display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:300px;gap:16px}
+.pg a.ev{color:var(--cream)}
+.ev{position:relative;display:block;overflow:hidden;text-decoration:none;background:#5f5550}
+.ev img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 400ms var(--ease)}
+.ev::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(20,16,14,0) 35%,rgba(20,16,14,.78) 100%)}
+.ev .cap{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:24px 28px;display:flex;align-items:flex-end;justify-content:space-between;gap:16px}
+.ev .t{white-space:nowrap;color:#fff;font-family:'Source Serif 4',Georgia,serif;font-weight:300;font-size:30px;line-height:1.1}
+.ev .k{display:block;font-family:'Lora',Georgia,serif;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--sand);margin-bottom:8px}
+.ev .go{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid rgba(245,241,234,.6);display:grid;place-items:center;transition:background-color 150ms var(--ease),color 150ms var(--ease)}
+.ev .go svg{width:16px;height:16px}
+.ev.feature{grid-column:span 2;grid-row:span 2}
+.ev.feature .t{font-size:48px}
+.ev.wide{grid-column:span 2}
+.ev:active .go{transform:scale(.95)}
+@media (hover:hover){.ev:hover img{transform:scale(1.04)}.ev:hover .go{background:var(--cream);color:var(--ink)}}
+/* journal */
+.journal{background:#ede6db;padding:120px 0 136px}
+.j-grid{max-width:1280px;margin:0 auto;padding:0 64px;display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
+.card{display:flex;flex-direction:column;gap:14px;text-decoration:none}
+.card .ph{overflow:hidden;background:#d8cdbf}
+.card img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;transition:transform 400ms var(--ease)}
+.card .meta{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-top:6px}
+.card .t{font-family:'Source Serif 4',Georgia,serif;font-weight:400;font-size:28px;line-height:1.2;text-decoration:underline;text-decoration-color:transparent;text-underline-offset:5px;text-decoration-thickness:1px;transition:text-decoration-color 150ms var(--ease)}
+.card .d{font-style:italic;font-size:16px;color:var(--muted)}
+@media (hover:hover){.card:hover img{transform:scale(1.03)}.card:hover .t{text-decoration-color:currentColor}}
+/* kitchen */
+.kitchen{max-width:1280px;margin:0 auto;padding:136px 64px;display:grid;grid-template-columns:7fr 5fr;gap:0;align-items:stretch}
+.kitchen .ph{position:relative;min-height:520px;overflow:hidden}
+.kitchen .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.kitchen .txt{background:var(--brown);color:var(--cream);padding:64px 56px;display:flex;flex-direction:column;justify-content:center;gap:20px}
+.kitchen .kicker{color:var(--sand)}
+.kitchen h2{margin:0;font-family:'Source Serif 4',Georgia,serif;font-weight:300;font-size:64px;line-height:1}
+.kitchen ul{list-style:none;margin:16px 0 0;padding:0;border-top:1px solid rgba(245,241,234,.2)}
+.kitchen li a{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px;border-bottom:1px solid rgba(245,241,234,.2);text-decoration:none;font-family:'Source Serif 4',Georgia,serif;font-weight:300;font-size:26px}
+.kitchen li a svg{width:18px;height:18px;transition:transform 150ms var(--ease)}
+.kitchen li a:hover svg{transform:translateX(4px)}
+.kitchen li a small{display:block;font-family:'Lora',Georgia,serif;font-size:13px;color:var(--sand);margin-top:2px}
+/* footer */
+.site-f{background:var(--night);color:var(--cream);padding:80px 64px 40px}
+.site-f .top{max-width:1280px;margin:0 auto;display:flex;flex-wrap:wrap;justify-content:space-between;gap:40px;padding-bottom:48px;border-bottom:1px solid rgba(245,241,234,.15)}
+.site-f .brand{display:flex;flex-direction:column;gap:14px}
+.site-f .tag{font-family:'Source Serif 4',Georgia,serif;font-style:italic;font-weight:300;font-size:28px}
+.site-f nav{display:grid;grid-template-columns:repeat(2,auto);gap:0 56px;font-size:14px}
+.site-f nav a,.site-f .mail{text-decoration:none;padding:13px 0;display:inline-block}
+.site-f nav a:hover,.site-f .mail:hover{text-decoration:underline;text-underline-offset:6px}
+.site-f .bot{max-width:1280px;margin:0 auto;padding-top:24px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;font-size:13px;color:var(--sand)}
+.site-f .mail{color:var(--cream);font-size:14px}
+@media (max-width:1000px){
+.site-h{padding:8px 24px}
+.hero{min-height:460px;gap:36px}
+.hero .track{font-size:44px;gap:48px;padding-left:48px}
+.intro{grid-template-columns:1fr;gap:56px;padding:88px 24px}
+.intro .photo{max-width:420px;margin-right:24px}
+.intro h2{font-size:36px}
+.intro p{font-size:17px}
+.sec-h{padding:0 24px 28px}
+.sec-h h2{font-size:44px}
+.ev-grid{padding:0 24px;grid-template-columns:1fr 1fr;grid-auto-rows:240px;gap:12px}
+.ev.feature{grid-column:span 2;grid-row:span 1}
+.ev.feature .t{font-size:30px}
+.ev .t{font-size:24px}
+.ev .cap{padding:18px 18px}
+.events{padding-bottom:88px}
+.journal{padding:88px 0}
+.j-grid{padding:0 24px;grid-template-columns:1fr;gap:48px}
+.kitchen{grid-template-columns:1fr;padding:88px 24px}
+.kitchen .ph{min-height:300px}
+.kitchen .txt{padding:40px 28px}
+.kitchen h2{font-size:44px}
+.site-f{padding:56px 24px 32px}
+}
+@media (max-width:560px){.ev.feature .t{font-size:24px}.ev-grid{grid-template-columns:1fr}.ev.feature,.ev.wide{grid-column:span 1}}
+@media (prefers-reduced-motion:reduce){.pg *{transition:none!important}.hero .track{animation:none}}
 </style>
-<style>img{max-width:100%}</style>
 </head>
 <body>
-<div style="font-family: 'Lora', Georgia, serif; color: #2a2522; background: #f5f1ea; min-height: 3900px">
+<div class="pg">
 
-<header style="background: #2d2421; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 64px">
-<a href="#top" style="display: block; padding: 6px 0"><img src="images/logo.webp" alt="Dinner at Dee Dee's" style="display: block; width: 200px; height: auto"></a>
-<nav style="display: flex; flex-wrap: wrap; gap: 32px; font-size: 14px">
-<a href="about.html" style="text-decoration: none; color: #f5f1ea; padding: 12px 0">About</a>
-<a href="events.html" style="text-decoration: none; color: #f5f1ea; padding: 12px 0">Events</a>
-<a href="journal.html" style="text-decoration: none; color: #f5f1ea; padding: 12px 0">Journal</a>
-<a href="recipes.html" style="text-decoration: none; color: #f5f1ea; padding: 12px 0">Recipes</a>
-<a href="contact.html" style="text-decoration: none; color: #f5f1ea; padding: 12px 0">Contact</a>
+<header class="site-h">
+<a href="#top" style="display: block; padding: 6px 0"><img src="images/logo.webp" alt="Dinner at Dee Dee's home" style="display: block; width: 200px; height: auto"></a>
+<nav aria-label="Main">
+<a href="about.html">About</a>
+<a href="events.html">Events</a>
+<a href="journal.html">Journal</a>
+<a href="recipes.html">Recipes</a>
+<a href="contact.html">Contact</a>
 </nav>
 </header>
 
-<section id="top" style="position: relative; background: #201c1b; height: 470px; display: flex; align-items: center; overflow: hidden">
-<video src="images/hero.mp4" autoplay="autoplay" muted="muted" loop="loop" playsinline="playsinline" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"></video>
-<div aria-hidden="true" style="position: absolute; inset: 0; background: rgba(20, 16, 14, 0.45)"></div>
-<div class="dd-track" style="position: relative; display: flex; gap: 72px; white-space: nowrap; font-family: 'Source Serif 4', Georgia, serif; font-weight: 300; font-size: 64px; color: #f5f1ea; padding-left: 72px">
-<span>For friends. By friends.</span><span>For friends. By friends.</span><span>For friends. By friends.</span><span>For friends. By friends.</span><span>For friends. By friends.</span><span>For friends. By friends.</span>
+<main id="top">
+<section class="hero" aria-labelledby="h-hero">
+<video src="images/hero.mp4" autoplay="autoplay" muted="muted" loop="loop" playsinline="playsinline" aria-hidden="true"></video>
+<div class="shade" aria-hidden="true"></div>
+<h1 id="h-hero" class="sr">Dinner at Dee Dee’s. For friends. By friends.</h1>
+<div class="track" aria-hidden="true"><span>For friends. By friends.</span><span>For friends. By friends.</span><span>For friends. By friends.</span><span>For friends. By friends.</span><span>For friends. By friends.</span><span>For friends. By friends.</span></div>
+<div class="ctas">
+<a class="btn solid-light" href="events.html">See the events<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"></path></svg></a>
+<a class="btn ghost-light" href="journal.html">Read the journal</a>
 </div>
 </section>
 
-<section style="max-width: 1200px; margin: 0 auto; padding: 120px 48px; display: flex; flex-wrap: wrap; align-items: center; gap: 96px">
-<img src="images/intro.jpg" alt="Friends raising glasses over a candlelit table" style="flex: 0 1 380px; width: 380px; max-width: 100%; height: 560px; object-fit: cover">
-<div style="flex: 1 1 420px; display: flex; flex-direction: column; gap: 28px">
-<h1 style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-weight: 300; font-size: 44px; line-height: 1.2">A love letter in the form of get togethers, laughter and good food.</h1>
-<p style="margin: 0; font-size: 16px; line-height: 1.7">Often it is the people around us that make life worth living. The memories shared since the first day we met, or 30 years down the line. Dinner at Dee Dee's is a time to celebrate those moments. To countless more laughter and joy.</p>
+<section class="intro" aria-labelledby="h-intro">
+<div class="photo"><img src="images/intro.jpg" alt="Friends raising glasses over a candlelit table"></div>
+<div>
+<span class="kicker">The idea</span>
+<h2 id="h-intro">A love letter in the form of get togethers, laughter and good food.</h2>
+<p>Often it is the people around us that make life worth living. The memories shared since the first day we met, or 30 years down the line. Dinner at Dee Dee's is a time to celebrate those moments. To countless more laughter and joy.</p>
+<a class="btn ghost-dark" href="about.html">Meet Dee Dee<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"></path></svg></a>
 </div>
 </section>
 
-<section id="events" style="display: flex; flex-direction: column">
-
-<div style="position: relative; background: #8a8278; min-height: 480px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 24px; padding: 48px 24px; box-sizing: border-box">
-<img src="images/latable_bg.jpg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover">
-<div aria-hidden="true" style="position: absolute; inset: 0; background: rgba(20, 16, 14, 0.38)"></div>
-<h2 style="position: relative; margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-weight: 300; font-size: 96px; letter-spacing: 2px; color: #ffffff">EVENTS</h2>
-<img src="images/latable_th.jpg" alt="" style="position: relative; width: 180px; height: 180px; border-radius: 10px; object-fit: cover">
-<a href="la-table-mediterranean.html" style="position: relative; font-family: 'Source Serif 4', Georgia, serif; font-size: 24px; color: #ffffff">La Table Méditerranéenne</a>
+<section class="events" id="events" aria-labelledby="h-events">
+<div class="sec-h">
+<div><span class="kicker">Gatherings</span><h2 id="h-events">Events</h2></div>
+<a class="more" href="events.html">View all events<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"></path></svg></a>
 </div>
-
-<div style="position: relative; background: #9a8b6f; min-height: 440px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 24px; padding: 48px 24px; box-sizing: border-box">
-<img src="images/b25_bg.jpg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover">
-<div aria-hidden="true" style="position: absolute; inset: 0; background: rgba(20, 16, 14, 0.38)"></div>
-<img src="images/b25_th.jpg" alt="" style="position: relative; width: 180px; height: 180px; border-radius: 10px; object-fit: cover">
-<a href="25th-birthday.html" style="position: relative; font-family: 'Source Serif 4', Georgia, serif; font-size: 24px; color: #ffffff">25th Birthday</a>
-</div>
-
-<div style="position: relative; background: #5f5550; min-height: 440px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 24px; padding: 48px 24px; box-sizing: border-box">
-<img src="images/val_bg.jpg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover">
-<div aria-hidden="true" style="position: absolute; inset: 0; background: rgba(20, 16, 14, 0.38)"></div>
-<img src="images/val_th.jpg" alt="" style="position: relative; width: 180px; height: 180px; border-radius: 10px; object-fit: cover">
-<a href="valentines-25.html" style="position: relative; font-family: 'Source Serif 4', Georgia, serif; font-size: 24px; color: #ffffff">Valentines '25</a>
-</div>
-
-<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr))">
-<div style="position: relative; background: #6e5c48; min-height: 440px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 24px; padding: 48px 24px; box-sizing: border-box">
-<img src="images/fg_bg.jpg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover">
-<div aria-hidden="true" style="position: absolute; inset: 0; background: rgba(20, 16, 14, 0.38)"></div>
-<img src="images/fg_th.jpg" alt="" style="position: relative; width: 160px; height: 160px; border-radius: 10px; object-fit: cover">
-<a href="friendsgiving.html" style="position: relative; font-family: 'Source Serif 4', Georgia, serif; font-size: 24px; color: #ffffff">Friendsgiving</a>
-</div>
-<div style="position: relative; background: #2f3530; min-height: 440px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 24px; padding: 48px 24px; box-sizing: border-box">
-<img src="images/gal_bg.jpg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover">
-<div aria-hidden="true" style="position: absolute; inset: 0; background: rgba(20, 16, 14, 0.38)"></div>
-<img src="images/gal_th.jpg" alt="" style="position: relative; width: 160px; height: 160px; border-radius: 10px; object-fit: cover">
-<a href="galentines.html" style="position: relative; font-family: 'Source Serif 4', Georgia, serif; font-size: 24px; color: #ffffff">Galentines</a>
-</div>
-</div>
-
-</section>
-
-<section style="padding: 72px 24px; display: flex; flex-direction: column; align-items: center; gap: 56px">
-<a href="events.html" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 32px; border: 1px solid #2a2522; color: #2a2522; text-decoration: none; font-size: 14px; letter-spacing: 1px">View Latest Events</a>
-<div style="position: relative; width: 100%; max-width: 1200px; height: 420px; background: #c9b79c; display: flex; align-items: center; justify-content: center">
-<img src="images/bakes_bg.jpg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover">
-<div aria-hidden="true" style="position: absolute; inset: 0; background: rgba(245, 241, 234, 0.35)"></div>
-<a href="bakes.html" style="position: relative; font-family: 'Source Serif 4', Georgia, serif; font-size: 40px; font-weight: 300; color: #2a2522">Bakes</a>
+<div class="ev-grid">
+<a class="ev feature" href="la-table-mediterranean.html"><img src="images/latable_bg.jpg" alt=""><span class="cap"><span class="t">La Table Méditerranéenne</span><span class="go" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 8h11M9 4l4 4-4 4"></path></svg></span></span></a>
+<a class="ev" href="25th-birthday.html"><img src="images/b25_bg.jpg" alt=""><span class="cap"><span class="t">25th Birthday</span><span class="go" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 8h11M9 4l4 4-4 4"></path></svg></span></span></a>
+<a class="ev" href="valentines-25.html"><img src="images/val_bg.jpg" alt=""><span class="cap"><span class="t">Valentines '25</span><span class="go" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 8h11M9 4l4 4-4 4"></path></svg></span></span></a>
+<a class="ev" href="friendsgiving.html"><img src="images/fg_bg.jpg" alt=""><span class="cap"><span class="t">Friendsgiving</span><span class="go" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 8h11M9 4l4 4-4 4"></path></svg></span></span></a>
+<a class="ev" href="galentines.html"><img src="images/gal_bg.jpg" alt=""><span class="cap"><span class="t">Galentines</span><span class="go" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 8h11M9 4l4 4-4 4"></path></svg></span></span></a>
 </div>
 </section>
 
-<footer id="contact" style="background: #2d2421; color: #f5f1ea; padding: 40px 64px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; font-size: 14px">
-<img src="images/logo.webp" alt="Dinner at Dee Dee's" style="display: block; width: 180px; height: auto">
-<a href="mailto:deedee@dinneratdeedees.com" style="color: #f5f1ea; padding: 12px 0">deedee@dinneratdeedees.com</a>
+<section class="journal" aria-labelledby="h-journal">
+<div class="sec-h">
+<div><h2 id="h-journal">Dee Dee's Diaries</h2></div>
+<a class="more" href="journal.html">Read the journal<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"></path></svg></a>
+</div>
+<div class="j-grid">
+<a class="card" href="skincare-products-i-swear-by.html"><span class="ph"><img src="images/skincare-cover.jpg" alt=""></span><span class="meta">Favourites · 07 Dec 2026</span><span class="t">Skincare products that I swear by</span><span class="d">No asian genes required</span></a>
+<a class="card" href="26-now-so-what.html"><span class="ph"><img src="images/t26_IMG_8220.jpg" alt=""></span><span class="meta">Life · 09 Nov 2026</span><span class="t">26 now, so what?</span><span class="d">Life update, finally</span></a>
+<a class="card" href="25th-birthday-dinner-inspirations.html"><span class="ph"><img src="images/j_08.jpg" alt=""></span><span class="meta">Hosting · 01 Apr 2025</span><span class="t">25th Birthday Dinner Inspirations</span><span class="d">ft. quarter life crisis</span></a>
+</div>
+</section>
+
+<section class="kitchen" aria-labelledby="h-kitchen">
+<div class="ph"><img src="images/fig_01.jpg" alt="Fresh figs for Dee Dee's fig galette" style="object-fit: cover; object-position: 50% 70.3285%"></div>
+<div class="txt">
+
+<h2 id="h-kitchen">Bakes and recipes</h2>
+<ul>
+<li><a href="recipes.html"><span>All recipes</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"></path></svg></a></li>
+</ul>
+</div>
+</section>
+</main>
+
+<footer class="site-f" id="contact">
+<div class="top">
+<div class="brand">
+<img src="images/logo.webp" alt="Dinner at Dee Dee's" style="display: block; width: 200px; height: auto">
+<span class="tag">For friends. By friends.</span>
+<a class="mail" href="mailto:deedee@dinneratdeedees.com">deedee@dinneratdeedees.com</a>
+</div><nav aria-label="Footer" style="padding-right: 40px">
+<a href="about.html">About</a>
+<a href="journal.html">Journal</a>
+<a href="events.html">Events</a>
+<a href="recipes.html">Recipes</a>
+<a href="bakes.html">Bakes</a>
+<a href="contact.html">Contact</a>
+</nav>
+
+</div>
+<div class="bot"><span>© 2026 Dinner at Dee Dee’s</span></div>
 </footer>
 
 </div>
