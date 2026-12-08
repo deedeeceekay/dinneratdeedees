@@ -4,71 +4,232 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Skincare products that I swear by | Dinner at Dee Dee's</title>
-<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;1,400&amp;family=Source+Serif+4:opsz,wght@8..60,300;8..60,400&amp;family=Pinyon+Script&amp;display=swap" rel="stylesheet">
+<meta name="description" content="The three skincare products Dee Dee swears by: Prequel Gleanser, Topicals Faded and Efamol evening primrose oil.">
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;1,400&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;1,8..60,300&amp;display=swap" rel="stylesheet">
 <style>
-body{margin:0}a{color:#2a2522}a:hover{color:#6b5a4c}
+:root{--cream:#f5f1ea;--paper:#fbf8f3;--brown:#2d2421;--ink:#2a2522;--muted:#5e5249;--accent:#7a5c48;--rule:#d8cdbf;--ease:cubic-bezier(.2,.8,.2,1)}
+body{margin:0}
 img{max-width:100%}
+.pg{font-family:'Lora',Georgia,serif;color:var(--ink);background:var(--cream)}
+.pg a{color:var(--ink)}
+.pg a:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+.serif{font-family:'Source Serif 4',Georgia,serif}
+.site-h{background:var(--brown);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding:8px 64px;color:var(--cream)}
+.site-h nav{display:flex;flex-wrap:wrap;gap:28px;font-size:14px}
+.site-h nav a{color:var(--cream);text-decoration:none;padding:13px 0;display:inline-block}
+.site-h nav a[aria-current]{text-decoration:underline;text-underline-offset:6px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 48px}
+.kicker{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent)}
+/* hero */
+.hero{padding:96px 0 56px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:20px}
+.hero .back{text-decoration:none;padding:14px 4px;display:inline-flex;align-items:center;gap:10px}
+.hero .back span.line{width:32px;height:1px;background:var(--accent);display:inline-block}
+.hero h1{margin:0;font-weight:300;font-size:76px;line-height:1.04;letter-spacing:-.015em;max-width:880px}
+.hero .dek{margin:0;font-family:'Source Serif 4',Georgia,serif;font-style:italic;font-weight:300;font-size:26px;color:var(--muted)}
+.byline{margin:12px 0 0;display:flex;flex-wrap:wrap;justify-content:center;gap:8px 20px;font-size:13px;color:var(--muted);letter-spacing:.04em}
+.byline b{font-weight:500;color:var(--ink)}
+.cover{margin:0 auto;max-width:1120px;padding:0 48px}
+.cover img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.cover figcaption{margin-top:12px;font-size:13px;color:var(--muted);font-style:italic}
+/* intro */
+.intro{max-width:680px;margin:0 auto;padding:72px 48px 0}
+.body p{margin:0 0 20px;font-size:18px;line-height:1.8}
+.intro .drop{float:left;font-family:'Source Serif 4',Georgia,serif;font-weight:300;font-size:84px;line-height:.82;padding:8px 12px 0 0;color:var(--accent)}
+.intro .aside{font-family:'Source Serif 4',Georgia,serif;font-style:italic;font-size:24px;line-height:1.4;margin:8px 0 0}
+/* edit list */
+.edit{max-width:1120px;margin:72px auto 0;padding:0 48px}
+.edit-in{border-top:1px solid var(--ink);border-bottom:1px solid var(--rule);padding:24px 0;display:grid;grid-template-columns:160px repeat(3,1fr);gap:24px;align-items:start}
+.edit ol{display:contents;list-style:none}
+.edit li{margin:0}
+.edit li a{display:flex;flex-direction:column;gap:6px;text-decoration:none;padding:8px 0;min-height:44px}
+.edit li .n{font-family:'Source Serif 4',Georgia,serif;font-size:14px;color:var(--accent)}
+.edit li .t{font-size:16px;line-height:1.4}
+.edit li .c{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.edit li a .t{text-decoration:underline;text-decoration-color:transparent;text-underline-offset:4px;transition:text-decoration-color 150ms var(--ease)}
+.edit li a:hover .t{text-decoration-color:currentColor}
+/* products */
+.prod{max-width:1120px;margin:0 auto;padding:120px 48px 0;display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:start;scroll-margin-top:24px}
+.prod.flip .media{order:2}
+.prod .media{position:sticky;top:32px}
+.prod .frame{display:block;background:#fff;padding:40px;text-decoration:none;box-shadow:0 1px 0 var(--rule)}
+.prod .frame img{display:block;width:100%;height:520px;object-fit:contain;transition:transform 200ms var(--ease)}
+.prod .num{font-family:'Source Serif 4',Georgia,serif;font-weight:300;font-size:96px;line-height:.9;color:var(--accent);margin:0}
+.prod h2{margin:20px 0 32px;display:flex;flex-direction:column;gap:12px}
+.prod h2 .kicker{font-family:'Lora',Georgia,serif;font-weight:400}
+.prod h2 .name{font-family:'Source Serif 4',Georgia,serif;font-weight:300;font-size:44px;line-height:1.1}
+.shop{display:inline-flex;align-items:center;gap:12px;min-height:44px;padding:0 22px;margin-top:12px;border:1px solid var(--ink);text-decoration:none;font-size:14px;letter-spacing:.04em;transition:background-color 150ms var(--ease),color 150ms var(--ease),transform 80ms var(--ease)}
+.pg a.shop:hover{background:var(--brown);color:var(--cream)}
+.shop:active{transform:scale(.97)}
+.shop svg{width:16px;height:16px;flex:none;transition:transform 150ms var(--ease)}
+.shop:hover svg{transform:translateX(3px)}
+/* pull quote */
+.pull{max-width:900px;margin:120px auto 0;padding:0 48px;text-align:center}
+.pull blockquote{margin:0;font-family:'Source Serif 4',Georgia,serif;font-weight:300;font-style:italic;font-size:48px;line-height:1.2}
+.pull blockquote::before{content:"“";display:block;font-size:96px;line-height:.6;color:var(--accent);margin-bottom:12px}
+.pull p{margin:20px 0 0;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+/* verdict */
+.verdict{background:var(--brown);color:var(--cream);margin-top:140px;padding:112px 48px}
+.verdict-in{max-width:760px;margin:0 auto}
+.verdict .kicker{color:#d9c3ad}
+.verdict h2{margin:16px 0 36px;font-family:'Source Serif 4',Georgia,serif;font-weight:300;font-size:60px;line-height:1.05}
+.verdict p{margin:0 0 22px;font-size:20px;line-height:1.75}
+.verdict p.big{font-family:'Source Serif 4',Georgia,serif;font-size:30px;line-height:1.35;font-weight:300}
+.verdict .sig{margin-top:40px;font-style:italic;color:#d9c3ad;font-size:16px}
+/* next */
+.next{max-width:1120px;margin:0 auto;padding:88px 48px 112px}
+.next a{display:grid;grid-template-columns:1fr auto;align-items:center;gap:24px;padding:32px 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--rule);text-decoration:none}
+.next .t{font-family:'Source Serif 4',Georgia,serif;font-weight:300;font-size:40px;line-height:1.15;margin-top:8px;display:block}
+.next .arrow{width:56px;height:56px;border:1px solid var(--ink);border-radius:50%;display:grid;place-items:center;transition:background-color 150ms var(--ease),color 150ms var(--ease),transform 150ms var(--ease)}
+.next a:hover .arrow{background:var(--brown);color:var(--cream);transform:translateX(4px)}
+.next a:active .arrow{transform:scale(.95)}
+.site-f{background:var(--brown);color:var(--cream);padding:32px 64px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;font-size:14px}
+.pg .site-f a{color:var(--cream);padding:13px 0;display:inline-block}
+@media (hover:hover){.prod .frame:hover img{transform:scale(1.02)}}
+@media (max-width:900px){
+.site-h,.site-f{padding-left:24px;padding-right:24px}
+.wrap,.cover,.intro,.edit,.pull,.next{padding-left:24px;padding-right:24px}
+.prod{padding:88px 24px 0;grid-template-columns:1fr;gap:32px}
+.prod.flip .media{order:0}
+.prod .media{position:static}
+.prod .frame{padding:24px}
+.prod .frame img{height:360px}
+.prod .num{font-size:64px}
+.prod h2 .name{font-size:34px}
+.hero{padding:64px 0 40px}
+.hero h1{font-size:44px}
+.hero .dek{font-size:21px}
+.cover img{aspect-ratio:4/3}
+.intro{padding-top:48px}
+.body p{font-size:17px}
+.edit-in{grid-template-columns:1fr;gap:4px}
+.pull{margin-top:88px}
+.pull blockquote{font-size:32px}
+.verdict{margin-top:96px;padding:80px 24px}
+.verdict h2{font-size:42px}
+.verdict p{font-size:18px}
+.verdict p.big{font-size:24px}
+.next .t{font-size:28px}
+}
+@media (prefers-reduced-motion:reduce){.pg *{transition:none!important}}
 </style>
 </head>
 <body>
-<div style="font-family: 'Lora', Georgia, serif; color: #2a2522; background: #f5f1ea">
+<div class="pg">
 
-<header style="background: #2d2421; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 8px 64px; font-family: 'Lora', Georgia, serif; color: #f5f1ea">
+<header class="site-h">
 <a href="index.html" style="display: block; padding: 6px 0"><img src="images/logo.webp" alt="Dinner at Dee Dee's" style="display: block; width: 200px; height: auto"></a>
-<nav style="display: flex; flex-wrap: wrap; gap: 28px; font-size: 14px">
-<a href="about.html" style="text-decoration: none; color: #f5f1ea; padding: 12px 0">About</a>
-<a href="events.html" style="text-decoration: none; color: #f5f1ea; padding: 12px 0">Events</a>
-<a href="journal.html" style="text-decoration: none; color: #f5f1ea; padding: 12px 0">Journal</a>
-<a href="recipes.html" style="text-decoration: none; color: #f5f1ea; padding: 12px 0">Recipes</a>
-<a href="contact.html" style="text-decoration: none; color: #f5f1ea; padding: 12px 0">Contact</a>
+<nav aria-label="Main">
+<a href="about.html">About</a>
+<a href="events.html">Events</a>
+<a href="journal.html" aria-current="page">Journal</a>
+<a href="recipes.html">Recipes</a>
+<a href="contact.html">Contact</a>
 </nav>
 </header>
 
-<article style="max-width: 760px; margin: 0 auto; padding: 120px 48px; display: flex; flex-direction: column; gap: 22px">
-<a href="journal.html" style="align-self: flex-start; font-size: 13px; letter-spacing: 1px; padding: 12px 0">Dee Dee’s Diaries · Favourites</a>
-<h1 style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-weight: 300; font-size: 52px; line-height: 1.15">Skincare products that I swear by</h1>
-<p style="margin: 0; font-size: 14px; color: #5e5249">07 Dec 2026 · Written by Dee Dee Koonnawarote</p>
-<p style="margin: 0; font-style: italic; font-size: 20px; line-height: 1.5">No asian genes required</p>
-<img src="images/skincare-cover.jpg" alt="Dee Dee wearing mascara, blush and a swipe of tinted lip balm" style="display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover">
+<main>
+<article>
+<div class="wrap hero">
+<a class="back kicker" href="journal.html"><span class="line" aria-hidden="true"></span>Dee Dee’s Diaries · Favourites<span class="line" aria-hidden="true"></span></a>
+<h1 class="serif">Skincare products that I swear by</h1>
+<p class="dek">No asian genes required</p>
+<p class="byline"><span>Written by <b>Dee Dee Koonnawarote</b></span><span aria-hidden="true">·</span><time datetime="2026-12-07">07 Dec 2026</time></p>
+</div>
 
-<p style="margin: 0; font-size: 16px; line-height: 1.8">I'm known for having great skin. Okay, now I might sound a little too proud saying that but all that routine did count for something. I'm no gatekeeper so I'd like to share all of my current tried-and-trues with you.</p>
-<p style="margin: 0; font-size: 16px; line-height: 1.8">Arguably, you don't need much at all.</p>
+<figure class="cover" style="margin-top: 0; margin-bottom: 0">
+<img src="images/skincare-cover.jpg" alt="Dee Dee wearing mascara, blush and a swipe of tinted lip balm">
+</figure>
 
-<h2 style="margin: 32px 0 0; font-family: 'Source Serif 4', Georgia, serif; font-weight: 400; font-size: 30px; line-height: 1.2">Cleanser: Gleanser by Prequel</h2>
-<p style="margin: 0; font-size: 16px; line-height: 1.8">In the past, I admittedly piled on actives over actives- trying to weave in as many exfoliators as I possibly could thinking it would increase their effectiveness.</p>
-<p style="margin: 0; font-size: 16px; line-height: 1.8">Until London air (or office air more so) got to me. Now I use a gentle, glycerin-based Gleanser from Prequel to keep them calm and soft. This takes a bit of getting used to though- it does leave a gel after feel when you wash it off. Instead of stripping away the moisture, it leaves your skin super supple.</p>
-<p style="margin: 0; font-size: 16px; line-height: 1.8">You know that screechy, tight feeling you get between getting out of the shower and applying your first skincare? Gone.</p>
-<a href="https://www.spacenk.com/uk/skincare/cleansers/cleanser/gleanser-MUK200065348.html" style="display: block; text-decoration: none; background: #ffffff"><img src="images/prequel-gleanser.jpg" alt="Prequel Gleanser non-drying glycerin cleanser, 400 ml pump bottle" style="display: block; width: 100%; height: 480px; object-fit: contain"></a>
-<a href="https://www.spacenk.com/uk/skincare/cleansers/cleanser/gleanser-MUK200065348.html" style="align-self: flex-start; font-size: 14px; padding: 12px 0">Shop Gleanser by Prequel</a>
+<div class="intro body">
+<p class="lead"><span class="drop">I</span>'m known for having great skin. Okay, now I might sound a little too proud saying that but all that routine did count for something. I'm no gatekeeper so I'd like to share all of my current tried-and-trues with you.</p>
+<p class="aside">Arguably, you don't need much at all.</p>
+</div>
 
-<h2 style="margin: 32px 0 0; font-family: 'Source Serif 4', Georgia, serif; font-weight: 400; font-size: 30px; line-height: 1.2">Hyperpigmentation serum: Faded by Topicals</h2>
-<p style="margin: 0; font-size: 16px; line-height: 1.8">This is a recurring purchase for me. I came across Topicals a few years ago on TikTok. It might have been through one of Doctorly's videos saying which ingredients are best for hyperpigmentation. One of them being Tranexamic acid.</p>
-<p style="margin: 0; font-size: 16px; line-height: 1.8">I don't breakout easily, but when I do, those pesky babies leave a longgggg lasting mark. Topicals Faded Serum does the job for me. I've tried so many 'hyperpigmentation' serums with no results and I remembered using this and one morning waking up and thought to myself 'Where did those marks go?!?!'</p>
-<p style="margin: 0; font-size: 16px; line-height: 1.8">Their combination of Tranexamic acid + Niacinamide + Azelaic acid + Kojic acid is god-tier. I experience anxious attachment when I run out of this serum.</p>
-<a href="https://mytopicals.com/en-gb/products/faded-serum-uk?Faded+Brightening+%2B+Clearing+Serum%28unscented%29=Jumbo" style="display: block; text-decoration: none; background: #ffffff; width: 522px; max-width: 100%; align-self: center"><img src="images/topicals-faded.jpg" alt="Topicals Faded brightening and clearing serum, pink tube" style="display: block; width: 100%; height: 480px; object-fit: contain"></a>
-<a href="https://mytopicals.com/en-gb/products/faded-serum-uk?Faded+Brightening+%2B+Clearing+Serum%28unscented%29=Jumbo" style="align-self: flex-start; font-size: 14px; padding: 12px 0">Shop Faded by Topicals</a>
+<nav class="edit" aria-label="In this edit">
+<div class="edit-in">
+<span class="kicker" style="padding-top: 8px">In this edit</span>
+<ol style="margin: 0; padding: 0">
+<li><a href="#cleanser"><span class="n">01</span><span class="t">Gleanser by Prequel</span><span class="c">Cleanser</span></a></li>
+<li><a href="#serum"><span class="n">02</span><span class="t">Faded by Topicals</span><span class="c">Hyperpigmentation serum</span></a></li>
+<li><a href="#oil"><span class="n">03</span><span class="t">Pure Evening Primrose Oil by Efamol</span><span class="c">Face oil</span></a></li>
+</ol>
+</div>
+</nav>
 
-<h2 style="margin: 32px 0 0; font-family: 'Source Serif 4', Georgia, serif; font-weight: 400; font-size: 30px; line-height: 1.2">Face oil: Pure Evening Primrose Oil by Efamol</h2>
-<p style="margin: 0; font-size: 16px; line-height: 1.8">This is an odd one. Purely because it isn't even meant to be used on the face. In fact, it was meant as a menopause supplement.</p>
-<p style="margin: 0; font-size: 16px; line-height: 1.8">Hear me out.</p>
-<p style="margin: 0; font-size: 16px; line-height: 1.8">I came across this face oil by chance at a pop up store. Me being me, I look at every item in that store and looked at every ingredient on the list. And evening primrose oil sounded so cool- what a pretty name! Now I didn't know that this was meant to alleviate hormone-related symptoms but hey ho. After some googling I must have thought if it works for your hormones, it sure would work on my face!</p>
-<p style="margin: 0; font-size: 16px; line-height: 1.8">Work on my face it did. When I tell you I go to bed looking like someone can fry an egg on my forehead, that would be an understatement. But the glow I have in the morning? How smooth my makeup goes on? I would dip my entire body in this if I could.</p>
-<a href="https://johnbellcroyden.co.uk/products/efamol-epo-dropper-60ml?variant=50958476476663" style="display: block; text-decoration: none; background: #ffffff"><img src="images/efamol-epo.jpg" alt="Efamol Pure Evening Primrose Oil, 60 ml dropper bottle and box" style="display: block; width: 100%; height: 480px; object-fit: contain"></a>
-<a href="https://johnbellcroyden.co.uk/products/efamol-epo-dropper-60ml?variant=50958476476663" style="align-self: flex-start; font-size: 14px; padding: 12px 0">Shop Pure Evening Primrose Oil by Efamol</a>
+<section class="prod" id="cleanser" aria-labelledby="h-cleanser">
+<div class="media">
+<a class="frame" href="https://www.spacenk.com/uk/skincare/cleansers/cleanser/gleanser-MUK200065348.html" aria-label="Shop Gleanser by Prequel"><img src="images/prequel-gleanser.jpg" alt="Prequel Gleanser non-drying glycerin cleanser, 400 ml pump bottle"></a>
+</div>
+<div class="body">
+<p class="num" aria-hidden="true">01</p>
+<h2 id="h-cleanser"><span class="kicker">Cleanser</span><span class="name">Gleanser by Prequel</span></h2>
+<p>In the past, I admittedly piled on actives over actives- trying to weave in as many exfoliators as I possibly could thinking it would increase their effectiveness.</p>
+<p>Until London air (or office air more so) got to me. Now I use a gentle, glycerin-based Gleanser from Prequel to keep them calm and soft. This takes a bit of getting used to though- it does leave a gel after feel when you wash it off. Instead of stripping away the moisture, it leaves your skin super supple.</p>
+<p>You know that screechy, tight feeling you get between getting out of the shower and applying your first skincare? Gone.</p>
+<a class="shop" href="https://www.spacenk.com/uk/skincare/cleansers/cleanser/gleanser-MUK200065348.html">Shop Gleanser by Prequel<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a>
+</div>
+</section>
 
-<h2 style="margin: 32px 0 0; font-family: 'Source Serif 4', Georgia, serif; font-weight: 400; font-size: 30px; line-height: 1.2">My verdict</h2>
-<p style="margin: 0; font-size: 16px; line-height: 1.8">I'm not 18 anymore. Stop piling on actives over actives! For years social media made us feel like we need to use layers upon layers of AHAs and BHAs if you want that 'smooth, glowing skin'.</p>
-<p style="margin: 0; font-size: 16px; line-height: 1.8">I've tried so many products SpaceNK could probably make me their spokesperson. These are the holy grails I swear by and if I were to be deserted on a remote island. You bet they're coming with me.</p>
+<section class="prod flip" id="serum" aria-labelledby="h-serum">
+<div class="media">
+<a class="frame" href="https://mytopicals.com/en-gb/products/faded-serum-uk?Faded+Brightening+%2B+Clearing+Serum%28unscented%29=Jumbo" aria-label="Shop Faded by Topicals"><img src="images/topicals-faded.jpg" alt="Topicals Faded brightening and clearing serum, pink tube"></a>
+</div>
+<div class="body">
+<p class="num" aria-hidden="true">02</p>
+<h2 id="h-serum"><span class="kicker">Hyperpigmentation serum</span><span class="name">Faded by Topicals</span></h2>
+<p>This is a recurring purchase for me. I came across Topicals a few years ago on TikTok. It might have been through one of Doctorly's videos saying which ingredients are best for hyperpigmentation. One of them being Tranexamic acid.</p>
+<p>I don't breakout easily, but when I do, those pesky babies leave a longgggg lasting mark. Topicals Faded Serum does the job for me. I've tried so many 'hyperpigmentation' serums with no results and I remembered using this and one morning waking up and thought to myself 'Where did those marks go?!?!'</p>
+<p>Their combination of Tranexamic acid + Niacinamide + Azelaic acid + Kojic acid is god-tier. I experience anxious attachment when I run out of this serum.</p>
+<a class="shop" href="https://mytopicals.com/en-gb/products/faded-serum-uk?Faded+Brightening+%2B+Clearing+Serum%28unscented%29=Jumbo">Shop Faded by Topicals<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a>
+</div>
+</section>
 
-<nav style="margin-top: 48px; padding-top: 24px; border-top: 1px solid #c9bcab; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; font-size: 14px"><span></span><a href="26-now-so-what.html" style="padding: 12px 0">Next: 26 now, so what?</a></nav>
+<aside class="pull" aria-label="Pull quote">
+<blockquote>Where did those marks go?!?!</blockquote>
+<p>Dee Dee on Faded by Topicals</p>
+</aside>
+
+<section class="prod" id="oil" aria-labelledby="h-oil">
+<div class="media">
+<a class="frame" href="https://johnbellcroyden.co.uk/products/efamol-epo-dropper-60ml?variant=50958476476663" aria-label="Shop Pure Evening Primrose Oil by Efamol"><img src="images/efamol-epo.jpg" alt="Efamol Pure Evening Primrose Oil, 60 ml dropper bottle and box"></a>
+</div>
+<div class="body">
+<p class="num" aria-hidden="true">03</p>
+<h2 id="h-oil"><span class="kicker">Face oil</span><span class="name">Pure Evening Primrose Oil by Efamol</span></h2>
+<p>This is an odd one. Purely because it isn't even meant to be used on the face. In fact, it was meant as a menopause supplement.</p>
+<p style="font-family: 'Source Serif 4', Georgia, serif; font-style: italic; font-size: 24px">Hear me out.</p>
+<p>I came across this face oil by chance at a pop up store. Me being me, I look at every item in that store and looked at every ingredient on the list. And evening primrose oil sounded so cool- what a pretty name! Now I didn't know that this was meant to alleviate hormone-related symptoms but hey ho. After some googling I must have thought if it works for your hormones, it sure would work on my face!</p>
+<p>Work on my face it did. When I tell you I go to bed looking like someone can fry an egg on my forehead, that would be an understatement. But the glow I have in the morning? How smooth my makeup goes on? I would dip my entire body in this if I could.</p>
+<a class="shop" href="https://johnbellcroyden.co.uk/products/efamol-epo-dropper-60ml?variant=50958476476663">Shop Pure Evening Primrose Oil by Efamol<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a>
+</div>
+</section>
+
+<section class="verdict" aria-labelledby="h-verdict">
+<div class="verdict-in">
+<span class="kicker">The takeaway</span>
+<h2 id="h-verdict">My verdict</h2>
+<p class="big">I'm not 18 anymore. Stop piling on actives over actives!</p>
+<p>For years social media made us feel like we need to use layers upon layers of AHAs and BHAs if you want that 'smooth, glowing skin'.</p>
+<p>I've tried so many products SpaceNK could probably make me their spokesperson. These are the holy grails I swear by and if I were to be deserted on a remote island. You bet they're coming with me.</p>
+<p class="sig">— Dee Dee</p>
+</div>
+</section>
+
+<nav class="next" aria-label="More from the journal">
+<a href="26-now-so-what.html">
+<span><span class="kicker">Next in Dee Dee’s Diaries</span><span class="t">26 now, so what?</span></span>
+<span class="arrow" aria-hidden="true"><svg viewBox="0 0 16 16" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 8h11M9 4l4 4-4 4"/></svg></span>
+</a>
+</nav>
 </article>
+</main>
 
-<footer style="background: #2d2421; color: #f5f1ea; padding: 32px 64px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; font-family: 'Lora', Georgia, serif; font-size: 14px">
+<footer class="site-f">
 <div style="display: flex; flex-direction: column; gap: 4px">
 <img src="images/logo.webp" alt="Dinner at Dee Dee's" style="display: block; width: 180px; height: auto">
 <span>For friends. By friends.</span>
 </div>
-<a href="mailto:deedee@dinneratdeedees.com" style="color: #f5f1ea; padding: 12px 0">deedee@dinneratdeedees.com</a>
+<a href="mailto:deedee@dinneratdeedees.com">deedee@dinneratdeedees.com</a>
 </footer>
 
 </div>
